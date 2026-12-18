@@ -1,0 +1,47 @@
+---
+const shot = 'w-full max-w-[460px] rounded-card bg-white shadow-[0_24px_48px_-24px_rgb(27_24_64/0.35)]';
+const title = 'text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em] text-balance md:text-[2rem]';
+const formula =
+  'mt-4 mb-3 flex h-10 max-w-[460px] items-center gap-3 overflow-hidden rounded-[6px] border border-stroke bg-white px-3 font-mono text-[14px] whitespace-nowrap text-muted';
+---
+
+<section id="sin-excel" class="bg-lilac" aria-labelledby="excel-title">
+  <div class="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-20 gap-y-14 px-4 py-16 md:px-8 md:py-28 lg:grid-cols-2">
+    <div class="flex flex-col gap-10 lg:gap-16">
+      <h2 id="excel-title" class="max-w-[15ch] text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance md:text-[3.5rem]">
+        Todo lo que llevarías en un Excel, sin armar el Excel.
+      </h2>
+      <article>
+        <h3 class={title}>Un límite para cada cosa</h3>
+        <p class={formula} aria-hidden="true"><i class="font-serif">fx</i><s class="decoration-coral decoration-2">=SUMAR.SI(B2:B90,"Comida",C2:C90)</s></p>
+        <div class:list={[shot, 'px-4 py-2']}>
+          <img src="/app/metas.webp" width="850" height="1185" loading="lazy" decoding="async" class="w-full" alt="Pantalla de Cada Peso: Comida va al 60% de su meta, Transporte al 60%, Casa al 44% y Regalos se pasó por $50." />
+        </div>
+      </article>
+    </div>
+
+    <div class="flex flex-col gap-14 lg:gap-16 lg:pt-2">
+      <article>
+        <h3 class={title}>Tus pagos, antes de que venzan</h3>
+        <p class={formula} aria-hidden="true"><i class="font-serif">fx</i><s class="decoration-coral decoration-2">=SI(F7-HOY()&lt;5,"¡PAGAR!","")</s></p>
+        <img src="/app/pagos.webp" width="950" height="737" loading="lazy" decoding="async" class={shot} alt="Pantalla de Cada Peso: la Tarjeta Azul vence en 4 días por $2,400, el plan del celular en 2 días y la música en 3." />
+      </article>
+      <article>
+        <h3 class={title}>Los gastos en pareja, a mano</h3>
+        <p class={formula} aria-hidden="true"><i class="font-serif">fx</i><s class="decoration-coral decoration-2">=(SUMA(D2:D31)-SUMA(E2:E31))/2</s></p>
+        <img src="/app/pareja.webp" width="950" height="630" loading="lazy" decoding="async" class={shot} alt="Pantalla de Cada Peso: Luis transfiere a Ana $490." />
+      </article>
+    </div>
+
+    <article class="grid gap-7 border-t border-night/15 pt-12 md:grid-cols-2 md:items-center md:gap-x-20 md:pt-16 lg:col-span-2">
+      <div>
+        <h3 class={title}>O anota platicando</h3>
+        <p class="mt-2 text-[1.0625rem] leading-snug text-muted">Conecta tu cuenta con Claude o ChatGPT y díselo así.</p>
+      </div>
+      <div class="flex w-full max-w-[460px] flex-col gap-2.5 text-[1.125rem] leading-snug font-semibold">
+        <p class="ml-auto rounded-[18px] rounded-br-[6px] bg-night px-4 py-3 text-white">Gasté $250 en comida</p>
+        <p class="mr-auto rounded-[18px] rounded-bl-[6px] bg-white px-4 py-3">Listo, ya lo anoté.</p>
+      </div>
+    </article>
+  </div>
+</section>

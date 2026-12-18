@@ -1,0 +1,791 @@
+/* One app pixel. The screen is laid out at the app's real 412 × 892 and scaled to the phone's width. */
+@property --u {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1px;
+}
+
+.phone-screen {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 412 / 892;
+  overflow: hidden;
+  border-radius: 40px;
+}
+
+.app {
+  --u: calc(100cqw / 412);
+  --glass: hsl(0 0% 100% / 0.16);
+  --line: hsl(0 0% 100% / 0.42);
+  --field: hsl(240 5% 78%);
+  --quiet: hsl(20 11% 41%);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.5;
+  background:
+    linear-gradient(to bottom, hsl(262 40% 9% / 0.55), hsl(262 35% 10% / 0.52) 55%, hsl(262 35% 10% / 0.4)),
+    linear-gradient(to bottom, hsl(262 40% 10% / 0.35), hsl(262 30% 10% / 0.05) 50%, hsl(250 30% 8% / 0.3)),
+    url("/app/paisaje.webp") center / cover no-repeat,
+    hsl(262 28% 28%);
+}
+
+.app svg {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  flex: none;
+}
+
+.app button {
+  cursor: pointer;
+}
+
+.app-home :focus-visible {
+  outline-color: #fff;
+}
+
+.app-home > * {
+  position: absolute;
+}
+
+.app-header {
+  inset: calc(var(--u) * 8) calc(var(--u) * 16) auto;
+  height: calc(var(--u) * 56);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+}
+
+.app-header img {
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+  border-radius: calc(var(--u) * 10);
+}
+
+.app-name {
+  margin-right: auto;
+  padding-left: calc(var(--u) * 2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app-glass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  height: calc(var(--u) * 44);
+  border-radius: calc(var(--u) * 12);
+  background: var(--glass);
+  font-size: calc(var(--u) * 12);
+  font-weight: 600;
+}
+
+.app-help {
+  width: calc(var(--u) * 44);
+}
+
+.app-account {
+  width: calc(var(--u) * 76);
+}
+
+.app-account svg {
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+}
+
+.app-hello {
+  top: calc(var(--u) * 72);
+  left: calc(var(--u) * 20);
+  font-size: calc(var(--u) * 28);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.app-period {
+  inset: calc(var(--u) * 119) calc(var(--u) * 16) auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 8);
+}
+
+.app-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 40);
+  padding: 0 calc(var(--u) * 12);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--u) * 12);
+  background: var(--glass);
+}
+
+.app-period-name {
+  width: calc(var(--u) * 284);
+}
+
+.app-period-name > span > span,
+.app-period-name small {
+  display: block;
+  max-width: calc(var(--u) * 224);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.app-period-name small {
+  font-size: calc(var(--u) * 12);
+}
+
+.app-period-name > svg,
+.app-range svg {
+  opacity: 0.5;
+}
+
+.app-square {
+  width: calc(var(--u) * 40);
+  justify-content: center;
+  padding: 0;
+}
+
+.app-range {
+  width: calc(var(--u) * 80);
+}
+
+.app-balance-title {
+  z-index: 1;
+  top: calc(var(--u) * 235);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  color: rgb(255 255 255 / 0.9);
+  font-weight: 600;
+}
+
+.app-balance-title button {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  border-radius: 50%;
+  transition: background-color 200ms ease-out;
+}
+
+.app-balance-title button:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.app-balance-title svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.app-ring {
+  top: calc(var(--u) * 283);
+  left: calc(var(--u) * 70);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 272);
+  height: calc(var(--u) * 272);
+  text-align: center;
+}
+
+.app-ring > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 calc(var(--u) * 6) rgb(255 255 255 / 0.4));
+}
+
+.app-ring > div {
+  position: relative;
+}
+
+.app-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.app-ring-track {
+  stroke: rgb(255 255 255 / 0.26);
+}
+
+.app-ring-arc {
+  stroke: #fff;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-ring[data-over="true"] .app-ring-arc {
+  stroke: hsl(0 91% 71%);
+}
+
+.app-ring[data-over="true"] p {
+  color: hsl(0 100% 93%);
+}
+
+.app-balance {
+  font-size: calc(var(--u) * 40);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.app-balance[data-long="true"] {
+  font-size: calc(var(--u) * 32);
+}
+
+.app-peso {
+  margin-right: calc(var(--u) * 4);
+  vertical-align: 0.55em;
+  font-size: 0.42em;
+  font-weight: 700;
+}
+
+.app-cents {
+  font-size: 0.5em;
+  letter-spacing: -0.01em;
+}
+
+.app-share {
+  margin-top: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 14);
+  line-height: 1.43;
+}
+
+.app-budget {
+  top: calc(var(--u) * 563);
+  left: 0;
+  right: 0;
+  color: rgb(255 255 255 / 0.9);
+  font-size: calc(var(--u) * 15);
+  text-align: center;
+}
+
+.app-actions {
+  inset: calc(var(--u) * 609.5) calc(var(--u) * 20) auto;
+  display: flex;
+  gap: calc(var(--u) * 8);
+}
+
+.app-new,
+.app-import {
+  height: calc(var(--u) * 48);
+  font-weight: 600;
+}
+
+.app-new {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  border-radius: calc(var(--u) * 12);
+  background: #fff;
+  color: hsl(231 80% 50%);
+  transition: background-color 200ms ease-out, scale 200ms ease-out;
+}
+
+.app-new:hover {
+  background: hsl(240 5% 92%);
+}
+
+.app-new svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.app-import {
+  width: calc(var(--u) * 113);
+  justify-content: center;
+  font-size: calc(var(--u) * 14);
+}
+
+.app-quick-title {
+  top: calc(var(--u) * 677.5);
+  left: 0;
+  right: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.app-quick-row {
+  inset: calc(var(--u) * 713.5) calc(var(--u) * 16) auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--u) * 8);
+}
+
+.app-quick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 16);
+  font-size: calc(var(--u) * 13);
+  font-weight: 600;
+  line-height: 1.25;
+  transition: scale 200ms ease-out;
+}
+
+.app-disc {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 56);
+  height: calc(var(--u) * 56);
+  border-radius: 50%;
+  background: var(--glass);
+  font-size: calc(var(--u) * 24);
+  transition: background-color 200ms ease-out;
+}
+
+.app-quick:hover .app-disc {
+  background: rgb(255 255 255 / 0.24);
+}
+
+/* The phone shrinks with the screen; its controls keep a 44px touch area. */
+:is(.app-balance-title button, .app-new, .app-save, .app-cancel) {
+  position: relative;
+}
+
+:is(.app-balance-title button, .app-new, .app-save, .app-cancel)::after {
+  position: absolute;
+  inset: min(0px, (100% - 44px) / 2);
+  content: "";
+}
+
+:is(.app-quick, .app-new, .app-save, .app-cancel):active {
+  scale: 0.97;
+}
+
+.app-tabs {
+  inset: auto calc(var(--u) * 12) calc(var(--u) * 12);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--u) * 4);
+  height: calc(var(--u) * 68);
+  padding: calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 16);
+  background: hsl(0 0% 98%);
+  color: var(--quiet);
+}
+
+.app-tabs span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 12);
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+.app-tabs span[data-active="true"] {
+  background: hsl(240 6% 30% / 0.08);
+  color: hsl(231 99% 62%);
+}
+
+.app-tabs svg {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.app-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+}
+
+.app-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(18 18 22 / 0.45);
+  backdrop-filter: blur(calc(var(--u) * 4));
+  animation: app-fade 240ms ease-out both;
+}
+
+.app-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100% - var(--u) * 16);
+  border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0;
+  background: rgb(255 255 255 / 0.97);
+  color: hsl(20 14% 15%);
+  outline: none;
+  animation: app-rise 380ms var(--ease-out-expo) both;
+}
+
+.app-panel-body {
+  overflow-y: auto;
+  padding: calc(var(--u) * 20) calc(var(--u) * 20) calc(var(--u) * 20);
+}
+
+.app-grab {
+  display: block;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 6);
+  margin: 0 auto calc(var(--u) * 18);
+  border-radius: 99px;
+  background: var(--field);
+}
+
+.app-close {
+  position: absolute;
+  top: calc(var(--u) * 8);
+  right: calc(var(--u) * 8);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  color: var(--quiet);
+}
+
+.app-panel-title {
+  font-size: calc(var(--u) * 20);
+  font-weight: 700;
+  line-height: 1.375;
+}
+
+.app-segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 4);
+  height: calc(var(--u) * 52);
+  margin: calc(var(--u) * 16) 0 calc(var(--u) * 20);
+  padding: calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 12);
+  background: hsl(240 3% 94%);
+}
+
+.app-segment span {
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--u) * 8);
+  color: var(--quiet);
+  font-size: calc(var(--u) * 15);
+  font-weight: 600;
+}
+
+.app-segment span[data-active="true"] {
+  background: #fff;
+  color: hsl(20 14% 15%);
+  box-shadow: 0 1px 3px hsl(240 10% 10% / 0.12);
+}
+
+.app-panel label,
+.app-label {
+  display: block;
+  margin-bottom: calc(var(--u) * 8);
+  font-size: calc(var(--u) * 14);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.app-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: calc(var(--u) * 40);
+  margin-bottom: calc(var(--u) * 20);
+  padding: 0 calc(var(--u) * 12);
+  border: 1px solid var(--field);
+  border-radius: calc(var(--u) * 12);
+  background: #fff;
+  font-size: calc(var(--u) * 16);
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.app-input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.app-input:focus,
+.app-input[data-typing] {
+  border-color: hsl(231 99% 62%);
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(231 99% 62% / 0.25);
+}
+
+.app-input[aria-invalid="true"] {
+  border-color: hsl(0 66% 45%);
+}
+
+.app-tall {
+  height: calc(var(--u) * 48);
+}
+
+.app-amount {
+  height: calc(var(--u) * 64);
+  font-size: calc(var(--u) * 32);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-select {
+  position: relative;
+  display: block;
+}
+
+.app-select select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.app-select svg {
+  position: absolute;
+  top: calc(var(--u) * 16);
+  right: calc(var(--u) * 12);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.app-date {
+  justify-content: space-between;
+  margin-bottom: calc(var(--u) * 8);
+}
+
+.app-date svg {
+  color: var(--quiet);
+}
+
+.app-hint {
+  color: var(--quiet);
+  font-size: calc(var(--u) * 12);
+  line-height: 1.625;
+}
+
+.app-error {
+  margin: calc(var(--u) * -12) 0 calc(var(--u) * 16);
+  color: hsl(0 66% 45%);
+  font-size: calc(var(--u) * 13);
+}
+
+.app-error:empty {
+  display: none;
+}
+
+.app-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--u) * 48);
+  margin-top: calc(var(--u) * 20);
+  border-top: 1px solid hsl(240 6% 30% / 0.12);
+  font-size: calc(var(--u) * 14);
+}
+
+.app-details span span {
+  color: var(--quiet);
+}
+
+.app-panel-footer {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 12) calc(var(--u) * 20) calc(var(--u) * 16);
+  border-top: 1px solid hsl(240 6% 30% / 0.12);
+}
+
+.app-cancel,
+.app-save {
+  height: calc(var(--u) * 48);
+  border-radius: calc(var(--u) * 12);
+  font-weight: 600;
+  transition: background-color 200ms ease-out, scale 200ms ease-out;
+}
+
+.app-cancel {
+  padding: 0 calc(var(--u) * 16);
+  border: 1px solid var(--field);
+  background: #fff;
+  font-size: calc(var(--u) * 14);
+}
+
+.app-save {
+  flex: 1;
+  background: hsl(231 99% 62%);
+  color: #fff;
+}
+
+.app-save:hover {
+  background: hsl(231 80% 54%);
+}
+
+.app-toast-region {
+  position: absolute;
+  inset: calc(var(--u) * 16) calc(var(--u) * 16) auto;
+  pointer-events: none;
+}
+
+.app-toast {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 16);
+  border: 1px solid hsl(147 100% 12%);
+  border-radius: calc(var(--u) * 8);
+  background: hsl(150 100% 6%);
+  color: hsl(150 86% 65%);
+  font-size: calc(var(--u) * 13);
+  font-weight: 500;
+  animation: toast-in 320ms var(--ease-out-expo) both;
+}
+
+.app-toast svg {
+  padding: calc(var(--u) * 3);
+  border-radius: 50%;
+  background: hsl(150 86% 65%);
+  color: hsl(150 100% 6%);
+}
+
+/* The finger that plays the two taps once, before the visitor tries them. */
+.app-finger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  margin: calc(var(--u) * -22) 0 0 calc(var(--u) * -22);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  box-shadow: 0 4px 14px rgb(27 24 64 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 620ms var(--ease-out-expo), scale 160ms ease-out, opacity 240ms ease-out;
+}
+
+.app-finger[data-on="true"] {
+  opacity: 1;
+}
+
+.app-finger[data-down="true"] {
+  scale: 0.72;
+}
+
+/* iOS zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  .app-input {
+    font-size: max(16px, calc(var(--u) * 16));
+  }
+
+  .app-amount {
+    font-size: max(16px, calc(var(--u) * 32));
+  }
+}
+
+/*
+ * On a phone the visitor's own screen is the phone: the balance and the quick
+ * categories belong to the page, and the form rises from the edge of the screen.
+ */
+@media (max-width: 767.98px) {
+  .phone-screen {
+    position: static;
+    container-type: normal;
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  .app {
+    --u: calc(min(100vw, 480px) / 412);
+    --ground: calc(var(--u) * 152);
+    height: auto;
+    overflow: visible;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 412 60' preserveAspectRatio='none'%3E%3Cpath d='M0 40 88 14l74 24L288 2l58 22 66-12v48H0z' fill='%2315112c'/%3E%3C/svg%3E") 0 calc(100% - var(--ground) + 1px) / 100% calc(var(--u) * 60) no-repeat,
+      linear-gradient(#15112c, #15112c) bottom / 100% var(--ground) no-repeat,
+      linear-gradient(to bottom, #1b1840, #34285f 44%, #5d4790 81%, #a879b0 91%, #f4b79f) top / 100% calc(100% - var(--ground) - var(--u) * 12) no-repeat,
+      #15112c;
+  }
+
+  .app-home {
+    display: grid;
+    justify-items: center;
+    padding: calc(var(--u) * 24) calc(var(--u) * 16) 0;
+  }
+
+  .app-home > * {
+    position: relative;
+    inset: auto;
+  }
+
+  :is(.app-header, .app-hello, .app-period, .app-actions, .app-tabs) {
+    display: none;
+  }
+
+  .app-ring {
+    margin-top: calc(var(--u) * 8);
+  }
+
+  .app-budget {
+    margin-top: calc(var(--u) * 12);
+  }
+
+  .app-quick-title {
+    margin-top: calc(var(--u) * 126);
+  }
+
+  .app-quick-row {
+    width: 100%;
+    margin-top: calc(var(--u) * 10);
+  }
+
+  .app-quick {
+    font-size: max(13px, calc(var(--u) * 13));
+  }
+
+  .app-sheet {
+    position: fixed;
+    z-index: 60;
+    justify-content: center;
+  }
+
+  .app-panel {
+    max-width: calc(var(--u) * 412);
+    max-height: calc(100dvh - var(--u) * 16);
+  }
+
+  .app-panel-footer {
+    padding-bottom: max(calc(var(--u) * 12), env(safe-area-inset-bottom));
+  }
+
+  .app-toast-region {
+    position: fixed;
+    z-index: 60;
+  }
+
+  html:has(.app-sheet) {
+    overflow: hidden;
+  }
+}
+
+@keyframes app-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes app-rise {
+  from {
+    translate: 0 100%;
+  }
+}

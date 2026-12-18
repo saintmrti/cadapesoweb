@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
+@import "./phone.css";
 
 @theme {
   --font-sans: "Figtree Variable", system-ui, sans-serif;
@@ -17,29 +18,17 @@
   --color-action-ink: hsl(231 80% 50%);
 
   --color-income: hsl(151 62% 28%);
-  --color-income-soft: hsl(145 55% 92%);
-  --color-alert: hsl(0 66% 45%);
-  --color-alert-soft: hsl(0 90% 96%);
-  --color-alert-bright: hsl(0 91% 71%);
-  --color-due: hsl(26 90% 36%);
-  --color-due-soft: hsl(38 100% 92%);
 
   --color-night: #1b1840;
   --color-dusk-deep: #34285f;
   --color-dusk-violet: #5d4790;
   --color-haze: #a879b0;
-  --color-radial-plum: #3a2c6a;
-  --color-radial-violet: #6a4f99;
-  --color-phone-ground: #ececf1;
   --color-cream: #fff8ec;
+  --color-sunrise: #ffe3c4;
+  --color-coral: #f4b79f;
+  --color-lilac: #f1edfa;
   --color-ridge: #15112c;
   --color-bezel: #0d0c14;
-
-  --color-chart-1: hsl(20 14% 15%);
-  --color-chart-2: hsl(240 6% 34%);
-  --color-chart-3: hsl(250 14% 46%);
-  --color-chart-4: hsl(240 6% 58%);
-  --color-chart-5: hsl(250 16% 72%);
 
   --radius-card: 16px;
   --radius-control: 12px;
@@ -52,8 +41,8 @@
   background-image: linear-gradient(165deg, var(--color-night) 0%, var(--color-dusk-deep) 42%, var(--color-dusk-violet) 76%, var(--color-haze) 118%);
 }
 
-@utility bg-dusk-radial {
-  background-image: radial-gradient(120% 120% at 50% 100%, var(--color-haze) 0%, var(--color-radial-violet) 26%, var(--color-radial-plum) 56%, var(--color-night) 100%);
+@utility bg-sun {
+  background-image: linear-gradient(to bottom, var(--color-sunrise), var(--color-coral) 78%);
 }
 
 @utility text-balance {
@@ -125,38 +114,6 @@
   }
 }
 
-.ring-arc {
-  transition: stroke-dashoffset 700ms var(--ease-out-expo), stroke 400ms ease;
-}
-
-.screen-swap {
-  transition: opacity 450ms var(--ease-out-expo), transform 600ms var(--ease-out-expo), filter 450ms var(--ease-out-expo);
-}
-
-.screen-swap[data-active="false"] {
-  opacity: 0;
-  transform: translateY(16px) scale(0.985);
-  filter: blur(6px);
-  pointer-events: none;
-}
-
-.sheet-in {
-  animation: sheet-in 380ms var(--ease-out-expo) both;
-}
-
-@keyframes sheet-in {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.toast-in {
-  animation: toast-in 320ms var(--ease-out-expo) both;
-}
-
 @keyframes toast-in {
   from {
     opacity: 0;
@@ -180,8 +137,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
-}
-
-@utility fade-bottom {
-  mask-image: linear-gradient(to bottom, var(--color-ground) calc(100% - 28px), transparent);
 }

@@ -1,40 +1,19 @@
 ---
 import { APP } from '../config';
-
-const links = [
-  { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '#en-pareja', label: 'En pareja' },
-  { href: '#asistentes', label: 'Asistentes de IA' },
-  { href: '#seguridad', label: 'Seguridad' },
-  { href: '#demo', label: 'Demo' },
-];
 ---
 
 <header class="sticky top-0 z-50 border-b border-transparent bg-white/95 backdrop-blur-sm transition-[border-color] duration-300 data-[scrolled=true]:border-hairline" data-header>
-  <div class="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-4 md:px-8 lg:h-[76px] lg:gap-6 lg:px-16">
-    <a href="/" class="flex items-center gap-2.5 rounded-[10px] text-[19px] font-bold tracking-[-0.01em] lg:text-[21px]" aria-label="Cada Peso, inicio">
+  <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-4 md:px-8 lg:h-[76px]">
+    <a href="/" class="flex min-h-11 shrink-0 items-center gap-2 rounded-[10px] text-[17px] whitespace-nowrap min-[390px]:gap-2.5 min-[390px]:text-[19px] font-bold tracking-[-0.01em] lg:text-[21px]" aria-label="Cada Peso, inicio">
       <img src="/icons/favicon.svg" alt="" width="36" height="36" class="size-9 rounded-[10px] lg:size-10" />
       Cada Peso
     </a>
-    <nav class="ml-auto hidden xl:block" aria-label="Secciones">
-      <ul class="flex items-center gap-1">
-        {
-          links.map((link) => (
-            <li>
-              <a href={link.href} class="rounded-[10px] px-3 py-2.5 text-[15px] font-semibold text-muted transition-colors hover:bg-surface hover:text-ink">
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <div class="ml-auto flex items-center gap-2 xl:ml-2">
-      <a href={APP.login} class="press grid h-11 place-items-center rounded-[12px] px-3 text-[15px] font-semibold text-ink hover:bg-surface md:border md:border-stroke md:px-4">
+    <div class="group ml-auto flex items-center gap-1 whitespace-nowrap md:gap-2">
+      <a href={APP.login} class="press grid h-11 place-items-center rounded-[12px] px-2.5 text-[15px] font-semibold text-ink transition-[translate,scale] duration-300 hover:bg-surface min-[360px]:max-md:group-has-data-[yield=true]:translate-x-[120px] md:px-4">
         Entrar
       </a>
-      <a href={APP.register} data-header-cta class="press grid h-11 place-items-center rounded-[12px] bg-action px-4 text-[15px] font-bold text-white transition-opacity duration-300 hover:bg-action-pressed max-md:data-[yield=true]:pointer-events-none max-md:data-[yield=true]:opacity-0">
-        <span class="md:hidden">Crear cuenta</span><span class="hidden md:inline">Crear cuenta gratis</span>
+      <a href={APP.register} data-header-cta class="press grid h-11 place-items-center w-[116px] rounded-[12px] bg-action text-[15px] font-bold text-white max-[359px]:hidden md:w-auto md:px-4 transition-opacity duration-300 hover:bg-action-pressed max-md:data-[yield=true]:pointer-events-none max-md:data-[yield=true]:opacity-0">
+        Crear cuenta
       </a>
     </div>
   </div>

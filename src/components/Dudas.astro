@@ -1,0 +1,59 @@
+---
+import { APP, SITE } from '../config';
+import { icon } from '../lib/icons';
+
+const faqs = [
+  { q: '¿Cuánto cuesta?', a: 'Nada. Crear tu cuenta y usar Cada Peso es gratis.' },
+  { q: '¿Tengo que descargar algo?', a: 'Se abre en el navegador de tu celular o computadora. Si quieres, agrégala a tu pantalla de inicio y la abres como cualquier app.' },
+  { q: '¿Y si no me pagan por quincena?', a: 'También puedes llevarla por mes o con las fechas que tú elijas.' },
+  { q: '¿Puedo traer lo que ya tenía anotado?', a: 'Si usabas Monefy, sí: importas tu respaldo (.db) o tu archivo .csv.' },
+];
+const plus = icon('plus', 'size-4', 2.5);
+const summary = 'flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-[1.125rem] font-bold md:text-[1.25rem]';
+const bullet = 'grid size-9 shrink-0 place-items-center rounded-full bg-surface transition-transform duration-300 group-open:rotate-45';
+---
+
+<section id="dudas" class="mx-auto max-w-[1280px] px-4 py-12 md:px-8 md:py-16" aria-labelledby="dudas-title">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
+    <div>
+      <h2 id="dudas-title" class="text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance md:text-[3.5rem]">
+        Tu dinero no pasa por aquí.
+      </h2>
+      <p class="mt-5 max-w-[27rem] text-[1.125rem] leading-relaxed text-muted md:text-[1.25rem]">
+        Cada Peso solo sabe lo que tú le anotas. No se conecta a tu banco ni mueve tu dinero, y tus cantidades empiezan ocultas.
+      </p>
+    </div>
+    <div class="border-t border-hairline">
+      {
+        faqs.map((faq) => (
+          <details class="group border-b border-hairline">
+            <summary class={summary}>
+              {faq.q}
+              <span class={bullet} set:html={plus} />
+            </summary>
+            <p class="max-w-[40rem] pb-6 text-[1.0625rem] leading-relaxed text-muted">{faq.a}</p>
+          </details>
+        ))
+      }
+      <details class="group border-b border-hairline">
+        <summary class={summary}>
+          ¿Cómo la conecto con Claude o ChatGPT?
+          <span class={bullet} set:html={plus} />
+        </summary>
+        <div class="max-w-[40rem] pb-6 text-[1.0625rem] leading-relaxed text-muted">
+          <p>Agrega un conector en tu asistente con esta dirección e inicia sesión. Empieza en «Solo lectura»; tú decides si también puede anotar, y nunca puede borrar tus movimientos.</p>
+          <div class="mt-4 flex items-center gap-2 rounded-[12px] border border-stroke bg-white p-1.5 pl-3">
+            <code class="min-w-0 flex-1 truncate font-mono text-[14px] text-ink" data-mcp-url>{APP.mcp}</code>
+            <button type="button" data-action="copy" data-copy={APP.mcp} class="press flex min-h-11 shrink-0 items-center gap-1.5 rounded-[9px] bg-ink px-3.5 text-[14px] font-semibold text-white hover:bg-ink/85">
+              <Fragment set:html={icon('copy', 'size-4')} /><span data-copy-label>Copiar</span>
+            </button>
+          </div>
+        </div>
+      </details>
+      <p class="mt-6 text-[1rem] text-muted">
+        ¿Otra duda? Escríbenos a{' '}
+        <a href={`mailto:${SITE.contactEmail}`} class="font-semibold text-action-ink underline decoration-action/40 hover:decoration-action">{SITE.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</section>

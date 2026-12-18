@@ -1,77 +1,61 @@
 ---
-import PhoneFrame from './PhoneFrame.astro';
 import { APP } from '../config';
-import { initialState } from '../lib/demo';
-import { inicioScreen } from '../lib/screens';
+import { currentPeriod, initialState } from '../lib/demo';
+import { homeScreen } from '../lib/phone';
 import { icon } from '../lib/icons';
 
-const screen = inicioScreen(initialState(), 'hero');
-
-const notes = [
-  { top: 'top-[176px]', title: 'Cuánto te queda', text: 'Tu balance hasta el próximo pago, siempre arriba.' },
-  { top: 'top-[438px]', title: 'Un gasto, dos toques', text: 'Toca la categoría, escribe el monto y guarda.' },
-  { top: 'top-[548px]', title: 'Pagos sin sorpresas', text: 'Tarjetas, suscripciones y MSI con recordatorio.' },
-];
-
-const reassurance = ['Gratis', 'Sin conectar tu banco', 'Listo en 1 minuto'];
+const screen = homeScreen(initialState(), currentPeriod(new Date()));
 ---
 
 <section id="inicio" class="relative overflow-x-clip" aria-labelledby="hero-title">
-  <div
-    class="mx-auto max-w-[1440px] px-4 pt-8 pb-14 md:px-8 md:pt-14 lg:grid lg:min-h-[calc(100svh-76px)] lg:grid-cols-[minmax(0,1.14fr)_304px_minmax(0,0.86fr)] lg:items-center lg:gap-x-10 lg:px-16 lg:pt-6 lg:pb-12 xl:gap-x-16"
-  >
-    <div class="relative z-10 max-w-[620px] lg:max-w-none">
-      <h1 id="hero-title" class="text-[3.35rem] leading-[0.94] font-extrabold tracking-[-0.035em] text-balance md:text-[5rem] lg:text-[clamp(4rem,5.9vw,5.75rem)]">
-        Cada peso, en su lugar.
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden md:block">
+    <div class="relative mx-auto h-full max-w-[1280px]">
+      <div class="absolute top-[calc(50%-40px)] right-[calc(32px+(100%-112px)/4.4-270px)] hidden size-[540px] -translate-y-1/2 rounded-full bg-sun lg:block"></div>
+    </div>
+    <svg class="absolute inset-x-0 bottom-0 h-[220px] w-full text-ridge" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0 198 L170 178 L350 194 L610 146 L790 166 L1000 58 L1120 100 L1262 22 L1440 92 V220 H0 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+  <div class="relative mx-auto grid max-w-[1280px] grid-cols-1 gap-y-8 px-4 pt-6 md:gap-y-10 md:px-8 md:pt-14 md:pb-8 lg:min-h-[calc(100svh-76px)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-x-12 lg:pt-4">
+    <div>
+      <h1 id="hero-title" class="max-w-[11ch] text-[3.35rem] leading-[0.96] font-extrabold tracking-[-0.035em] text-balance md:text-[5rem] lg:text-[clamp(4rem,6.2vw,5.75rem)]">
+        ¿Cuánto te queda de la quincena?
       </h1>
-      <p class="mt-5 max-w-[30rem] text-[1.125rem] leading-relaxed lg:max-w-[22rem] min-[1380px]:max-w-[25rem] text-muted md:mt-7 md:text-[1.25rem]">
-        Anota tus gastos en dos toques y sabe en todo momento cuánto te queda hasta tu próximo pago.
+      <p class="mt-4 max-w-[24rem] text-[1.1875rem] leading-normal text-muted md:mt-7 md:text-[1.375rem]">
+        Anota lo que gastas en dos toques y la app hace las cuentas.
       </p>
-      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-9">
-        <a href={APP.register} class="press grid h-[52px] place-items-center rounded-[12px] bg-action px-7 text-[17px] font-bold text-white hover:bg-action-pressed" data-hero-cta>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center md:mt-9">
+        <a href={APP.register} class="press grid h-14 place-items-center rounded-[14px] bg-action px-8 text-[18px] font-bold text-white hover:bg-action-pressed" data-hero-cta>
           Crear mi cuenta gratis
         </a>
-        <a href="#demo" class="press grid h-[52px] place-items-center rounded-[12px] px-5 text-[16px] font-semibold text-ink hover:bg-surface">
-          Probar la demo
-        </a>
-      </div>
-      <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold text-muted">
         {
-          reassurance.map((item) => (
-            <li class="flex items-center gap-1.5">
-              <span class="grid size-[18px] place-items-center rounded-full bg-income-soft text-income" set:html={icon('check', 'size-3', 3)} />
-              {item}
-            </li>
-          ))
+          APP.demo && (
+            <a href={APP.demo} target="_blank" rel="noopener" class="press flex h-14 items-center justify-center gap-1.5 rounded-[14px] px-5 text-[17px] font-semibold text-ink hover:bg-surface">
+              Ver la app por dentro
+              <Fragment set:html={icon('arrow-up-right', 'size-[18px]')} />
+              <span class="sr-only">(se abre en otra pestaña)</span>
+            </a>
+          )
         }
-      </ul>
+      </div>
+      <p class="mt-4 text-[15px] text-muted">Lista en un minuto y sin conectar tu banco.</p>
     </div>
 
-    <div class="relative mt-10 md:mx-auto md:mt-14 md:max-w-[440px] lg:mx-0 lg:mt-0 lg:max-w-none">
-      <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 hidden size-[480px] -translate-x-1/2 min-[1380px]:size-[560px] min-[1380px]:-translate-x-[42%] -translate-y-1/2 rounded-full bg-dusk-radial lg:block 2xl:size-[620px]"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 hidden size-[480px] -translate-x-1/2 min-[1380px]:size-[560px] min-[1380px]:-translate-x-[42%] -translate-y-1/2 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] lg:block 2xl:size-[620px]"></div>
-      <PhoneFrame class="lg:mx-auto" label="Ejemplo interactivo de Cada Peso">
-        <div data-app="hero" class="h-full" set:html={screen} />
-      </PhoneFrame>
-      <p class="mt-3 text-center text-[13px] text-muted lg:absolute lg:inset-x-0 lg:-bottom-9 lg:mt-0">
-        Quincena de Ana · ejemplo con datos ficticios.
-        <button type="button" data-action="reset-hero" class="hidden rounded-[8px] px-1 font-semibold text-action-ink underline decoration-action/40 hover:decoration-action">Reiniciar</button>
+    <div class="-mx-4 bg-ridge pb-7 text-white md:mx-0 md:bg-transparent md:pb-0 lg:justify-self-center">
+      <div
+        class="md:mx-auto md:w-[340px] md:rounded-[50px] md:bg-bezel md:p-[10px] md:shadow-[0_40px_80px_-32px_rgb(27_24_64/0.65)] lg:w-[clamp(270px,calc((100svh-150px)*0.4619+20px),340px)]"
+        role="region"
+        aria-label="Prueba Cada Peso con datos de ejemplo"
+      >
+        <div class="phone-screen">
+          <div class="app" data-phone set:html={screen} />
+        </div>
+      </div>
+      <p class="on-dusk mt-4 text-center text-[15px] text-white/85">
+        Toca Comida y pruébala.
+        <button type="button" data-action="reset" class="-my-3 rounded-[8px] px-1 py-3 font-semibold text-white underline decoration-white/50 hover:decoration-white" hidden>Reiniciar</button>
       </p>
-    </div>
-
-    <div class="relative hidden h-[624px] lg:block" aria-hidden="true">
-      {
-        notes.map((note) => (
-          <div class={`absolute left-0 w-full max-w-[290px] ${note.top}`}>
-            <span class="absolute top-[22px] -left-[52px] h-px w-[44px] bg-ink/25" />
-            <span class="absolute top-[18px] -left-[58px] size-[9px] rounded-full bg-ink ring-[5px] ring-ink/10" />
-            <div class="rounded-card bg-surface px-5 py-4">
-              <p class="text-[17px] font-bold leading-tight">{note.title}</p>
-              <p class="mt-1 text-[14px] leading-snug text-muted">{note.text}</p>
-            </div>
-          </div>
-        ))
-      }
     </div>
   </div>
 </section>
