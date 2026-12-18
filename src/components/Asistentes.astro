@@ -1,0 +1,101 @@
+---
+import { APP } from '../config';
+import { icon } from '../lib/icons';
+
+const chat = [
+  { from: 'tu', text: 'Gasté $250 en el súper' },
+  { from: 'asistente', text: 'Listo, lo anoté en Súper. Te quedan $8,610 de tu quincena (72%).' },
+  { from: 'tu', text: '¿Cuándo vence mi tarjeta?' },
+  { from: 'asistente', text: 'Tu Tarjeta Azul vence el 23 de diciembre. Te faltan $2,400.' },
+];
+
+const can = ['Consultar tu periodo, movimientos y pagos', 'Anotar gastos e ingresos, solo si tú le das permiso'];
+const never = ['Borrar tus movimientos', 'Ver o cambiar tu contraseña, correo o tokens', 'Tocar tus tarjetas, periodos, metas o grupos'];
+---
+
+<section id="asistentes" class="mx-auto max-w-[1440px] px-4 pt-24 pb-8 md:px-8 md:pt-32 lg:px-16" aria-labelledby="asistentes-title">
+  <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-20">
+    <div class="min-w-0 lg:order-2">
+      <h2 id="asistentes-title" class="text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance md:text-[3.5rem]">
+        Anótalo platicando.
+      </h2>
+      <p class="mt-5 max-w-[34rem] text-[1.125rem] leading-relaxed text-muted md:text-[1.25rem]">
+        Conecta Cada Peso con tu asistente de IA (Claude, ChatGPT, Cursor u otro compatible con MCP) y dile lo que gastaste o pregúntale cuánto te queda, sin abrir la app.
+      </p>
+      <p class="mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed font-semibold">
+        Tú decides qué puede hacer. Siempre empieza en «Solo lectura» y lo desconectas cuando quieras.
+      </p>
+
+      <div class="mt-9 grid gap-6 sm:grid-cols-2">
+        <div>
+          <p class="text-[15px] font-bold">Puede</p>
+          <ul class="mt-3 flex flex-col gap-3">
+            {
+              can.map((item) => (
+                <li class="flex gap-2.5 text-[15px] leading-snug">
+                  <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-income-soft text-income" set:html={icon('check', 'size-3', 3)} />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="text-[15px] font-bold">Nunca puede</p>
+          <ul class="mt-3 flex flex-col gap-3">
+            {
+              never.map((item) => (
+                <li class="flex gap-2.5 text-[15px] leading-snug">
+                  <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-tile" set:html={icon('x', 'size-3', 2.5)} />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 rounded-block bg-surface p-5 md:p-6">
+        <p class="text-[15px] font-bold">Conéctalo en dos pasos</p>
+        <ol class="mt-3 flex flex-col gap-2 text-[15px] leading-snug">
+          <li><span class="font-semibold">1.</span> En tu asistente, agrega un conector personalizado con esta dirección. En Claude: Configuración → Conectores.</li>
+          <li><span class="font-semibold">2.</span> Inicia sesión en Cada Peso, elige el permiso y toca «Permitir».</li>
+        </ol>
+        <div class="mt-4 flex items-center gap-2 rounded-[12px] border border-stroke bg-white p-1.5 pl-3">
+          <code class="min-w-0 flex-1 truncate font-mono text-[14px]" data-mcp-url>{APP.mcp}</code>
+          <button type="button" data-action="copy" data-copy={APP.mcp} class="press flex min-h-11 shrink-0 items-center gap-1.5 rounded-[9px] bg-ink px-3.5 text-[14px] font-semibold text-white hover:bg-ink/85">
+            <Fragment set:html={icon('copy', 'size-4')} /><span data-copy-label>Copiar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <figure class="lg:order-1 lg:sticky lg:top-28">
+      <div class="on-dusk relative overflow-hidden rounded-block bg-dusk p-5 text-white md:p-8">
+        <div class="flex items-center gap-2.5 border-b border-white/12 pb-4">
+          <span class="grid size-9 place-items-center rounded-full bg-white/12" set:html={icon('message-square', 'size-[18px]')} />
+          <div>
+            <p class="text-[15px] font-bold">Tu asistente</p>
+            <p class="text-[13px] text-white/75">Conectado a Cada Peso · Lectura y movimientos</p>
+          </div>
+        </div>
+        <ul class="mt-5 flex flex-col gap-3">
+          {
+            chat.map((message) =>
+              message.from === 'tu' ? (
+                <li class="ml-auto max-w-[80%] rounded-[18px] rounded-br-[6px] bg-white px-4 py-2.5 text-[16px] font-semibold text-ink">{message.text}</li>
+              ) : (
+                <li class="max-w-[85%] rounded-[18px] rounded-bl-[6px] bg-white/14 px-4 py-2.5 text-[16px] leading-snug">{message.text}</li>
+              ),
+            )
+          }
+        </ul>
+        <div class="mt-5 flex items-center gap-2 rounded-[14px] bg-white/10 px-4 py-3 text-[15px] text-white/70">
+          <span class="flex-1">Escribe un mensaje…</span>
+          <span class="grid size-8 place-items-center rounded-full bg-white/15" set:html={icon('arrow-right', 'size-4')} />
+        </div>
+      </div>
+      <figcaption class="mt-3 text-[13px] text-muted">Ejemplo de conversación con datos ficticios.</figcaption>
+    </figure>
+  </div>
+</section>

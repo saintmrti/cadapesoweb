@@ -1,0 +1,63 @@
+---
+import { SITE } from '../config';
+import { icon } from '../lib/icons';
+
+const faqs = [
+  { q: '¿Cuánto cuesta?', a: 'Nada. Crear tu cuenta y usar Cada Peso es gratis.' },
+  {
+    q: '¿Se conecta a mi banco?',
+    a: 'No. Cada Peso no se conecta a ningún banco ni mueve tu dinero. Tú anotas tus gastos e ingresos y la app hace las cuentas.',
+  },
+  {
+    q: '¿Tengo que descargar algo?',
+    a: 'No. Funciona desde el navegador de tu celular o computadora. Si quieres, déjala en tu pantalla de inicio: en iPhone, toca Compartir y «Agregar a pantalla de inicio»; en Android, el menú de tres puntos e «Instalar app».',
+  },
+  {
+    q: 'Me pagan por catorcena o por mes, ¿me sirve?',
+    a: 'Sí. Al empezar eliges «Mensual», «Quincenal» o «Fechas propias», y cada periodo va de un pago al siguiente.',
+  },
+  {
+    q: '¿Qué pasa si me paso de mi presupuesto?',
+    a: 'Cada Peso te lo dice: el anillo del balance se cierra en rojo y cada categoría que pasó su meta te muestra por cuánto.',
+  },
+  {
+    q: '¿Necesito saber de finanzas?',
+    a: 'No. Todo está en palabras de todos los días, y el manual explica cada pantalla paso a paso.',
+  },
+  {
+    q: '¿Puedo traer mis datos de otra app?',
+    a: 'Si usabas Monefy, sí: importa tu respaldo (.db) o tu exportación (.csv) y Cada Peso acomoda tus movimientos en sus periodos.',
+  },
+  {
+    q: '¿Cómo comparto gastos con mi pareja?',
+    a: 'Crea un grupo, agrega a tu pareja (con su propia cuenta, por invitación, o solo con su nombre, sin que tenga que iniciar sesión) y reparte los porcentajes. Cada gasto se registra una vez y cada quien ve su parte en sus movimientos.',
+  },
+];
+---
+
+<section id="preguntas" class="mx-auto max-w-[1440px] px-4 pt-24 pb-8 md:px-8 md:pt-32 lg:px-16" aria-labelledby="preguntas-title">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
+    <div>
+      <h2 id="preguntas-title" class="text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance md:text-[3.5rem]">Preguntas frecuentes</h2>
+      <p class="mt-5 max-w-[24rem] text-[1.125rem] leading-relaxed text-muted">
+        ¿Te quedó otra duda? Escríbenos a{' '}
+        <a href={`mailto:${SITE.contactEmail}`} class="font-semibold text-action-ink underline decoration-action/40 hover:decoration-action">{SITE.contactEmail}</a>{' '}
+        o revisa el{' '}
+        <a href={SITE.manualPath} class="font-semibold text-action-ink underline decoration-action/40 hover:decoration-action">manual de usuario</a>.
+      </p>
+    </div>
+    <div class="border-t border-hairline">
+      {
+        faqs.map((faq) => (
+          <details class="group border-b border-hairline">
+            <summary class="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-[1.125rem] font-bold md:text-[1.25rem]">
+              {faq.q}
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-surface transition-transform duration-300 group-open:rotate-45" set:html={icon('plus', 'size-4', 2.5)} />
+            </summary>
+            <p class="max-w-[44rem] pb-6 text-[1.0625rem] leading-relaxed text-muted">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

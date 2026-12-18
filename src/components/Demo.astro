@@ -1,0 +1,54 @@
+---
+import PhoneFrame from './PhoneFrame.astro';
+import { APP } from '../config';
+import { initialState } from '../lib/demo';
+import { inicioScreen } from '../lib/screens';
+
+const tries = [
+  'Anota un gasto rápido y mira bajar el anillo.',
+  'Abre Movimientos: tu gasto ya está ahí.',
+  'Revisa cuándo vence la tarjeta en Pagos.',
+  'Mira en Compartidos quién le debe a quién.',
+  'Oculta tus cantidades con el ojo, como en la app.',
+];
+---
+
+<section id="demo" class="px-3 pt-24 md:px-6 md:pt-32 lg:px-8" aria-labelledby="demo-title">
+  <div class="mx-auto max-w-[1376px] overflow-hidden rounded-block bg-surface px-4 py-14 md:px-12 md:py-20 lg:px-20 lg:py-24">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-center lg:gap-20 xl:gap-28">
+      <div class="lg:order-2">
+        <h2 id="demo-title" class="text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance md:text-[3.5rem]">
+          Pruébala con una quincena completa.
+        </h2>
+        <p class="mt-5 max-w-[34rem] text-[1.125rem] leading-relaxed text-muted md:text-[1.25rem]">
+          Así se ve Cada Peso cuando ya tienes todo anotado. Es la quincena de Ana, con sus gastos, metas, pagos y gastos en pareja. Muévete entre las pestañas y anota lo que quieras: nada se guarda.
+        </p>
+        <ol class="mt-8 flex flex-col gap-3.5">
+          {
+            tries.map((item, index) => (
+              <li class="flex items-baseline gap-3 text-[16px] leading-snug">
+                <span class="w-5 shrink-0 text-right text-[15px] font-extrabold tabular-nums text-muted">{index + 1}</span>
+                {item}
+              </li>
+            ))
+          }
+        </ol>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={APP.register} class="press grid h-[52px] place-items-center rounded-[12px] bg-action px-7 text-[17px] font-bold text-white hover:bg-action-pressed">
+            Crear mi cuenta gratis
+          </a>
+          <button type="button" data-action="reset-demo" class="press grid h-[52px] place-items-center rounded-[12px] px-5 text-[16px] font-semibold text-ink hover:bg-white">
+            Reiniciar la demo
+          </button>
+        </div>
+      </div>
+
+      <div class="relative lg:order-1 md:mx-auto md:w-full md:max-w-[420px] lg:max-w-none">
+        <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 hidden size-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-dusk-radial lg:block"></div>
+        <PhoneFrame screenClass="h-[680px] lg:h-full" label="Demo interactiva de Cada Peso con datos ficticios">
+          <div data-app="demo" data-tab-current="inicio" class="h-full" set:html={inicioScreen(initialState(), 'demo')} />
+        </PhoneFrame>
+      </div>
+    </div>
+  </div>
+</section>

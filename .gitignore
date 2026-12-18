@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+
+# Herramientas locales y notas internas: el repositorio es público
+.agents/
+.claude/
+.impeccable/
+PRODUCT.md

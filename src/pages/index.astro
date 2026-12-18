@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PorQue from '../components/PorQue.astro';
+import Tour from '../components/Tour.astro';
+import Pareja from '../components/Pareja.astro';
+import Asistentes from '../components/Asistentes.astro';
+import Confianza from '../components/Confianza.astro';
+import Demo from '../components/Demo.astro';
+import Faq from '../components/Faq.astro';
+import Cierre from '../components/Cierre.astro';
+import Footer from '../components/Footer.astro';
+import MobileCta from '../components/MobileCta.astro';
+---
+
+<Base>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[12px] focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:shadow-lg">Saltar al contenido</a>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <PorQue />
+    <Tour />
+    <Pareja />
+    <Asistentes />
+    <Confianza />
+    <Demo />
+    <Faq />
+    <Cierre />
+  </main>
+  <Footer />
+  <MobileCta />
+  <script>
+    import '../scripts/landing';
+  </script>
+</Base>

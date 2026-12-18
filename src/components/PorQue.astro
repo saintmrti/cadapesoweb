@@ -1,0 +1,46 @@
+---
+import { icon, type IconName } from '../lib/icons';
+
+const habits: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'notebook-pen', title: 'Anota cada gasto, el mismo día', text: 'En la fila de las tortillas, no el domingo en la noche.' },
+  { icon: 'wallet', title: 'Dale un límite a cada cosa', text: 'Súper, transporte, salidas: cada categoría con su meta.' },
+  { icon: 'calendar-clock', title: 'Adelántate a tus pagos', text: 'Tarjetas, suscripciones y meses sin intereses, con aviso.' },
+];
+---
+
+<section id="por-que" class="px-3 md:px-6 lg:px-8" aria-labelledby="por-que-title">
+  <div class="on-dusk relative mx-auto max-w-[1376px] overflow-hidden rounded-block bg-dusk px-5 py-16 text-white md:px-12 md:py-24 lg:px-20 lg:py-28">
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[72px] w-full text-ridge/70 md:h-[22%]" viewBox="0 0 512 60" preserveAspectRatio="none">
+      <path d="M0 40 L120 8 L230 30 L350 0 L512 34 V60 H0 Z" fill="currentColor" />
+    </svg>
+    <div class="relative">
+      <h2 id="por-que-title" class="max-w-[17ch] text-[2.6rem] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance md:text-[4.25rem] lg:text-[5.25rem]">
+        <span class="block text-cream/55">Ganar más es ataque.</span>
+        Cuidar lo que gastas es defensa.
+      </h2>
+      <div class="mt-10 grid grid-cols-1 gap-12 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20">
+        <div class="max-w-[38rem] space-y-5 text-[1.125rem] leading-relaxed text-white/90 md:text-[1.25rem]">
+          <p>
+            Cada Peso nació de leer <em class="font-bold not-italic text-white">«El millonario de la puerta de al lado»</em>, de Thomas J. Stanley y William D. Danko. Su hallazgo nos movió el piso: muchas de las personas que logran hacer patrimonio no son las que más ganan, sino las que gastan menos de lo que ganan y saben en qué se les va cada peso.
+          </p>
+          <p>
+            Casi todos nos concentramos en el ataque: ganar más. Pero sin defensa, lo que entra se va. Hicimos Cada Peso para que esa defensa sea tan fácil como anotar un gasto en dos toques.
+          </p>
+        </div>
+        <ul class="flex flex-col gap-7 self-end">
+          {
+            habits.map((habit) => (
+              <li class="flex gap-4">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-white/12 text-cream" set:html={icon(habit.icon, 'size-[22px]')} />
+                <div>
+                  <p class="text-[1.125rem] font-bold leading-tight md:text-[1.25rem]">{habit.title}</p>
+                  <p class="mt-1 text-[15px] leading-snug text-white/80 md:text-[16px]">{habit.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

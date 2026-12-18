@@ -1,0 +1,95 @@
+---
+import { SPLITS } from '../lib/demo';
+import { coupleLedger, coupleResult, initialCouple } from '../lib/couple';
+import { icon } from '../lib/icons';
+
+const couple = initialCouple();
+
+const before = ['Juntar tickets en un sobre', 'Sumar a mano o en un Excel que solo uno entiende', '«¿Quién pagó la luz?»', 'Hacer cuentas cada fin de mes'];
+const after = [
+  'Anotan el gasto una sola vez',
+  'La parte de cada quien entra sola a sus movimientos',
+  '«¿Quién debe a quién?» se calcula solo',
+  'Tu pareja puede participar solo con su nombre, sin crear cuenta',
+];
+---
+
+<section id="en-pareja" class="mx-auto max-w-[1440px] px-4 pt-24 pb-8 md:px-8 md:pt-32 lg:px-16" aria-labelledby="pareja-title">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-20">
+    <div>
+      <h2 id="pareja-title" class="text-[2.4rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance md:text-[3.5rem]">
+        En pareja, sin hacer cuentas.
+      </h2>
+      <p class="mt-5 max-w-[34rem] text-[1.125rem] leading-relaxed text-muted md:text-[1.25rem]">
+        Se acabaron las horas en el Excel o la libreta del refri. Registran cada gasto de la casa una vez y Cada Peso reparte lo que le toca a cada quien.
+      </p>
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-6">
+        <div>
+          <p class="text-[15px] font-bold text-muted">Antes</p>
+          <ul class="mt-3 flex flex-col gap-3">
+            {
+              before.map((item) => (
+                <li class="flex gap-2.5 text-[16px] leading-snug text-muted">
+                  <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-tile" set:html={icon('x', 'size-3', 2.5)} />
+                  <span class="line-through decoration-ink/25">{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="text-[15px] font-bold">Con Cada Peso</p>
+          <ul class="mt-3 flex flex-col gap-3">
+            {
+              after.map((item) => (
+                <li class="flex gap-2.5 text-[16px] leading-snug font-semibold">
+                  <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-income-soft text-income" set:html={icon('check', 'size-3', 3)} />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <p class="mt-10 text-[15px] leading-relaxed text-muted">
+        También sirve para roomies, viajes con amigos o la casa familiar. Cada Peso hace la cuenta; la transferencia la hacen ustedes desde su banco.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3" data-couple>
+      <div class="rounded-block bg-surface p-5 md:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[19px] font-bold">Casa · Ana y Luis</p>
+            <p class="text-[14px] text-muted">Ejemplo con datos ficticios</p>
+          </div>
+          <div class="flex rounded-[12px] bg-tile p-1" role="radiogroup" aria-label="Cómo se reparten los gastos">
+            {
+              SPLITS.map((split, index) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={index === 0 ? 'true' : 'false'}
+                  data-split={split.id}
+                  class="press min-h-11 rounded-[9px] px-3.5 text-[15px] font-semibold text-muted aria-checked:bg-white aria-checked:text-ink aria-checked:shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+                >
+                  {split.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <p class="mt-2 text-[13px] text-muted" data-split-caption>Ana 50% · Luis 50%</p>
+        <ul class="mt-5" data-couple-ledger set:html={coupleLedger(couple)} />
+        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-4">
+          <button type="button" data-action="add-shared" class="press flex min-h-11 items-center gap-2 rounded-[12px] border border-stroke bg-white px-4 text-[15px] font-semibold hover:border-ink/40">
+            <Fragment set:html={icon('plus', 'size-4', 2.5)} />
+            <span data-add-shared-label>Anotar «Gasolina» que pagó Luis</span>
+          </button>
+          <button type="button" data-action="reset-shared" class="hidden min-h-11 rounded-[12px] px-3 text-[15px] font-semibold text-action-ink hover:bg-white">Reiniciar</button>
+        </div>
+      </div>
+      <div class="on-dusk rounded-block bg-dusk p-6 text-white md:p-8" role="status" aria-live="polite" data-couple-result set:html={coupleResult(couple)} />
+    </div>
+  </div>
+</section>

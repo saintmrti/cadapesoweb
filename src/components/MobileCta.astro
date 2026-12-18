@@ -1,0 +1,14 @@
+---
+import { APP } from '../config';
+---
+
+<div
+  class="fixed inset-x-3 bottom-3 z-40 translate-y-[140%] rounded-card bg-white/95 p-1.5 shadow-[0_16px_40px_-12px_rgb(27_24_64/0.45)] backdrop-blur-sm transition-transform duration-500 ease-[var(--ease-out-expo)] data-[visible=true]:translate-y-0 md:hidden"
+  style="margin-bottom: env(safe-area-inset-bottom)"
+  data-mobile-cta
+  data-visible="false"
+>
+  <a href={APP.register} class="press grid h-12 place-items-center rounded-[12px] bg-action text-[16px] font-bold text-white" tabindex="-1" data-mobile-cta-link>
+    Crear mi cuenta gratis
+  </a>
+</div>

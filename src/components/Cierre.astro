@@ -1,0 +1,50 @@
+---
+import { APP } from '../config';
+
+const steps = [
+  { title: '¿Cómo te pagan?', text: 'Mensual, quincenal o las fechas que tú elijas.' },
+  { title: '¿Cuánto planeas gastar?', text: 'Tu presupuesto para este periodo. Es un plan, no mueve dinero.' },
+  { title: '¿Con cuánto cuentas hoy?', text: 'Tu efectivo y lo disponible en tus cuentas, sin el crédito de tus tarjetas.' },
+];
+---
+
+<section id="empieza" class="px-3 pt-24 md:px-6 md:pt-32 lg:px-8" aria-labelledby="empieza-title">
+  <div class="on-dusk relative mx-auto max-w-[1376px] overflow-hidden rounded-block bg-dusk px-5 pt-16 pb-32 text-white md:px-12 md:pt-24 md:pb-40 lg:px-20 lg:pt-28 lg:pb-44">
+    <div aria-hidden="true" class="pointer-events-none absolute right-[8%] bottom-[-70px] size-[170px] rounded-full bg-cream shadow-[0_0_80px_20px_rgb(255_248_236/0.25)] md:bottom-[-90px] md:size-[240px]"></div>
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[70px] w-full text-ridge md:h-[110px]" viewBox="0 0 512 60" preserveAspectRatio="none">
+      <path d="M0 38 L120 10 L230 32 L350 4 L512 36 V60 H0 Z" fill="currentColor" />
+    </svg>
+    <div class="relative grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
+      <div>
+        <h2 id="empieza-title" class="text-[2.75rem] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance md:text-[4.5rem]">
+          Tu primera quincena empieza hoy.
+        </h2>
+        <p class="mt-6 max-w-[32rem] text-[1.125rem] leading-relaxed text-white/90 md:text-[1.25rem]">
+          Crea tu cuenta y anota cada gasto hasta tu próximo pago. Al cerrar el periodo vas a saber, quizá por primera vez, en qué se fue cada peso.
+        </p>
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a href={APP.register} class="press grid h-14 place-items-center rounded-[12px] bg-white px-8 text-[18px] font-bold text-action-ink hover:bg-tile">
+            Crear mi cuenta gratis
+          </a>
+          <p class="text-[15px] text-white/80">Gratis · Sin tarjeta · Sin conectar tu banco</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-[16px] font-semibold text-white/85">Tu primer periodo queda listo en menos de un minuto:</p>
+        <ol class="mt-5 flex flex-col gap-3">
+          {
+            steps.map((step, index) => (
+              <li class="flex gap-4 rounded-card bg-white/10 p-5">
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-cream text-[16px] font-extrabold text-night">{index + 1}</span>
+                <div>
+                  <p class="text-[18px] font-bold leading-tight">{step.title}</p>
+                  <p class="mt-1 text-[15px] leading-snug text-white/80">{step.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<title>Cada Peso · tarjeta para compartir (1200×630)</title>
+<style>
+  @font-face { font-family: 'Figtree'; src: url('../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body { font-family: 'Figtree', sans-serif; background: #fff; color: #2a2320; position: relative; overflow: hidden; }
+  .brand { position: absolute; top: 64px; left: 72px; display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand img { width: 52px; height: 52px; border-radius: 14px; }
+  h1 { position: absolute; top: 178px; left: 72px; font-size: 104px; line-height: 0.94; font-weight: 800; letter-spacing: -0.035em; width: 600px; }
+  .lead { position: absolute; top: 418px; left: 72px; width: 520px; font-size: 30px; line-height: 1.35; color: #74655c; }
+  .url { position: absolute; bottom: 56px; left: 72px; font-size: 24px; font-weight: 700; color: #3b5bfc; }
+  .disc { position: absolute; right: -70px; top: 35px; width: 560px; height: 560px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #6a4f99 0%, #3a2c6a 48%, #1b1840 100%); }
+  .ring { position: absolute; right: 70px; top: 135px; width: 360px; height: 360px; }
+  .amount { position: absolute; right: 70px; top: 135px; width: 360px; height: 360px; display: grid; place-content: center; text-align: center; color: #fff; }
+  .amount b { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .amount b sup { font-size: 36px; vertical-align: top; position: relative; top: 14px; }
+  .amount span { font-size: 22px; font-weight: 600; opacity: 0.9; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="disc"></div>
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="5" />
+    <circle cx="50" cy="50" r="45" fill="none" stroke="#fff8ec" stroke-width="5" stroke-linecap="round"
+      stroke-dasharray="282.74" stroke-dashoffset="73.5" transform="rotate(-90 50 50)"
+    />
+  </svg>
+  <div class="amount"><b><sup>$</sup>8,860</b><span>te quedan este periodo</span></div>
+  <div class="brand"><img src="../public/icons/icon-192.png" alt="" />Cada Peso</div>
+  <h1>Cada peso, en su lugar.</h1>
+  <p class="lead">Anota tus gastos en dos toques. Gratis y sin conectar tu banco.</p>
+  <p class="url">cadapeso.mx</p>
+</body>
+</html>
