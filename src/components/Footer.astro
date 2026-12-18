@@ -2,25 +2,17 @@
 import { APP, LEGAL, SITE } from '../config';
 
 const year = new Date().getFullYear();
+const link = 'grid min-h-11 place-items-center rounded-[8px] px-1 -mx-1 hover:underline';
 ---
 
-<footer class="mx-auto max-w-[1440px] px-4 pt-16 pb-28 md:px-8 md:pb-12 lg:px-16">
-  <div class="flex flex-col gap-10 border-t border-hairline pt-10 md:flex-row md:items-start md:justify-between">
-    <div class="max-w-[22rem]">
-      <a href="/" class="flex items-center gap-2.5 text-[19px] font-bold" aria-label="Cada Peso, inicio">
-        <img src="/icons/favicon.svg" alt="" width="36" height="36" class="size-9 rounded-[10px]" />
-        Cada Peso
-      </a>
-      <p class="mt-3 text-[15px] leading-relaxed text-muted">La app para saber cuánto te queda hasta tu próximo pago. Hecha para la defensa de tu dinero.</p>
-    </div>
-    <nav aria-label="Pie de página" class="grid grid-cols-2 gap-x-12 gap-y-3 text-[15px] font-semibold sm:grid-cols-3">
-      <a href={APP.register} class="rounded-[8px] py-1 hover:text-action-ink">Crear cuenta</a>
-      <a href={APP.login} class="rounded-[8px] py-1 hover:text-action-ink">Entrar</a>
-      <a href="#demo" class="rounded-[8px] py-1 hover:text-action-ink">Demo</a>
-      <a href={SITE.manualPath} class="rounded-[8px] py-1 hover:text-action-ink">Manual (PDF)</a>
-      <a href={`mailto:${SITE.contactEmail}`} class="rounded-[8px] py-1 hover:text-action-ink">{SITE.contactEmail}</a>
-      {LEGAL.map((link) => <a href={link.href} class="rounded-[8px] py-1 hover:text-action-ink">{link.label}</a>)}
-    </nav>
+<footer class="on-dusk bg-ridge text-[15px] text-white">
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-4 px-4 pt-4 pb-10 md:flex-row md:items-center md:justify-between md:px-8">
+  <p class="text-[14px] text-white/75">© {year} Cada Peso. Los datos de los ejemplos son ficticios.</p>
+  <nav aria-label="Pie de página" class="flex flex-wrap gap-x-6 font-semibold">
+    <a href={APP.login} class={link}>Entrar</a>
+    <a href={SITE.manualPath} class={link}>Manual (PDF)</a>
+    <a href={`mailto:${SITE.contactEmail}`} class={link}>{SITE.contactEmail}</a>
+    {LEGAL.map((item) => <a href={item.href} class={link}>{item.label}</a>)}
+  </nav>
   </div>
-  <p class="mt-10 text-[13px] text-muted">© {year} Cada Peso. Los datos de los ejemplos son ficticios.</p>
 </footer>

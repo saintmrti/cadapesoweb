@@ -10,3 +10,6 @@ dist/
 .claude/
 .impeccable/
 PRODUCT.md
+
+# Cloudflare Wrangler: caché local
+.wrangler/

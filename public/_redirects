@@ -1,0 +1,25 @@
+# La app vivía en cadapeso.mx: sus enlaces viejos siguen funcionando en app.cadapeso.mx
+/login https://app.cadapeso.mx/login 301
+/login/ https://app.cadapeso.mx/login 301
+/register https://app.cadapeso.mx/register 301
+/register/ https://app.cadapeso.mx/register 301
+/forgot-password https://app.cadapeso.mx/forgot-password 301
+/forgot-password/ https://app.cadapeso.mx/forgot-password 301
+/reset-password https://app.cadapeso.mx/reset-password 301
+/reset-password/ https://app.cadapeso.mx/reset-password 301
+/confirm-email-change https://app.cadapeso.mx/confirm-email-change 301
+/confirm-email-change/ https://app.cadapeso.mx/confirm-email-change 301
+/settings https://app.cadapeso.mx/settings 301
+/settings/ https://app.cadapeso.mx/settings 301
+/welcome https://app.cadapeso.mx/welcome 301
+/welcome/ https://app.cadapeso.mx/welcome 301
+/transactions https://app.cadapeso.mx/transactions 301
+/transactions/ https://app.cadapeso.mx/transactions 301
+/payments https://app.cadapeso.mx/payments 301
+/payments/ https://app.cadapeso.mx/payments 301
+/shared-groups https://app.cadapeso.mx/shared-groups 301
+/shared-groups/ https://app.cadapeso.mx/shared-groups 301
+/shared-history https://app.cadapeso.mx/shared-history 301
+/shared-history/ https://app.cadapeso.mx/shared-history 301
+/shared-groups/* https://app.cadapeso.mx/shared-groups/:splat 301
+/shared-history/* https://app.cadapeso.mx/shared-history/:splat 301
